@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presensi Kehadiran Digital | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Presensi Geolocation Terintegrasi BAAK UPB • Kampus Cikarang</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link active">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Presensi Kehadiran Digital</span>
+      </div>
+      <h1 class="page-title">Presensi Kehadiran Digital Cepat</h1>
+      <p class="page-subtitle">
+        Sistem pencatatan kehadiran perkuliahan berbasis jam presisi, verifikasi koordinat lokasi Kampus Cikarang, simulasi scanner kode QR dosen, dan audit rekapitulasi syarat kelayakan UAS.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Top Grid: Live Scanner & Attendance Submission -->
+    <div class="attendance-dashboard-grid">
+      <!-- Left Card: Live Clock & Scanner -->
+      <div class="attendance-live-card">
+        <span class="badge badge-primary" style="margin-bottom: 12px;">WAKTU SERVER KAMPUS UPB</span>
+        <div class="live-time-digits" id="liveClockDigits">13:20:00 WIB</div>
+        <div class="live-date-text" id="liveDateText">Sabtu, 28 November 2026</div>
+
+        <div class="gps-badge">
+          <span>📍</span> GPS Kampus Cikarang: <strong>Jl. Inspeksi Kalimalang</strong> (Radius: 12m • Valid)
+        </div>
+
+        <!-- Scanner Simulation Box -->
+        <div class="scanner-simulation-box">
+          <div class="scanner-laser-line"></div>
+          <div class="scanner-qr-icon">📷</div>
+          <span style="font-size: 0.8rem; color: var(--cyan); margin-top: 8px;">Arahkan kamera ke QR Code Dosen di Ruang Kelas</span>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="simulateQrScan()">
+          ⚡ Simulasikan Scan QR Dosen
+        </button>
+      </div>
+
+      <!-- Right Card: Form Input Presensi Cepat -->
+      <div class="card" style="padding: 32px;">
+        <div style="border-bottom: 1px solid var(--border-glass); padding-bottom: 16px; margin-bottom: 20px;">
+          <h3 style="font-size: 1.25rem; color: #fff; margin: 0 0 6px 0;">Formulir Presensi Kuliah</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+            Mahasiswa: <strong class="student-name-val text-cyan">Puput Novela</strong> (NIM: <span class="student-nim-val">312410470</span>)
+          </p>
+        </div>
+
+        <form id="attendanceForm" onsubmit="handleAttendanceSubmit(event)">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Pilih Mata Kuliah Hari Ini:</label>
+            <select id="presensiCourseSelect" style="width: 100%; padding: 12px 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #fff; outline: none;">
+              <option value="TI-501">TI-501 • Pemrograman Visual Desktop (Lab 3 Gedung B)</option>
+              <option value="TI-502">TI-502 • Kecerdasan Buatan & Machine Learning</option>
+              <option value="TI-503">TI-503 • Pemrograman Web Berbasis Komponen</option>
+              <option value="TI-504">TI-504 • Rekayasa Perangkat Lunak & Agile</option>
+              <option value="DK-505">DK-505 • UI/UX & Interaksi Manusia Komputer</option>
+              <option value="MB-506">MB-506 • Technopreneurship & Inovasi Bisnis</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Status Kehadiran:</label>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); cursor: pointer; color: #4ade80; font-size: 0.85rem; font-weight: 600;">
+                <input type="radio" name="statusOption" value="Hadir" checked> Hadir
+              </label>
+              <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: var(--radius-md); cursor: pointer; color: #facc15; font-size: 0.85rem; font-weight: 600;">
+                <input type="radio" name="statusOption" value="Izin"> Izin
+              </label>
+              <label style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-md); cursor: pointer; color: #fb7185; font-size: 0.85rem; font-weight: 600;">
+                <input type="radio" name="statusOption" value="Sakit"> Sakit
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Catatan / Ringkasan Materi Hari Ini:</label>
+            <input type="text" id="attendanceNotes" placeholder="Contoh: Mengikuti materi pertemuan 13 mengenai Testing GUI Desktop..." style="width: 100%; padding: 12px 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #fff; outline: none;">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+            ✓ Simpan Kehadiran Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Attendance History & Eligibility Table -->
+    <div class="card" style="padding: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="font-size: 1.25rem; color: #fff; margin: 0 0 4px 0;">Rekapitulasi Kehadiran Semester 5</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Syarat Mengikuti Ujian Akhir Semester (UAS): Minimal 75% Kehadiran</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <span class="badge badge-success" style="font-size: 0.85rem; padding: 6px 14px;">Rata-rata: 96% (Sangat Aman)</span>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-glass); color: var(--text-muted);">
+              <th style="padding: 12px 14px;">Kode</th>
+              <th style="padding: 12px 14px;">Mata Kuliah</th>
+              <th style="padding: 12px 14px; text-align: center;">Hadir</th>
+              <th style="padding: 12px 14px; text-align: center;">Izin</th>
+              <th style="padding: 12px 14px; text-align: center;">Sakit</th>
+              <th style="padding: 12px 14px; text-align: center;">Alpa</th>
+              <th style="padding: 12px 14px; text-align: center;">Persentase</th>
+              <th style="padding: 12px 14px; text-align: center;">Status UAS</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">TI-501</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">Pemrograman Visual Desktop</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">13</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">100%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">TI-502</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">Kecerdasan Buatan & Machine Learning</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">12</td>
+              <td style="padding: 14px; text-align: center;">1</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">92%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">TI-503</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">Pemrograman Web Berbasis Komponen</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">13</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">100%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">TI-504</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">Rekayasa Perangkat Lunak & Agile</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">12</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">1</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">92%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">DK-505</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">UI/UX & Interaksi Manusia Komputer</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">13</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">100%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 14px; font-weight: 700; color: var(--cyan);">MB-506</td>
+              <td style="padding: 14px; color: #fff; font-weight: 600;">Technopreneurship & Inovasi Bisnis</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">12</td>
+              <td style="padding: 14px; text-align: center;">1</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center;">0</td>
+              <td style="padding: 14px; text-align: center; font-weight: 800; color: #4ade80;">92%</td>
+              <td style="padding: 14px; text-align: center;"><span class="badge badge-success">✓ Memenuhi Syarat</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Live Clock
+      function updateLiveClock() {
+        const digits = document.getElementById('liveClockDigits');
+        const dateEl = document.getElementById('liveDateText');
+        const now = new Date();
+
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+
+        if (digits) digits.textContent = `${h}:${m}:${s} WIB`;
+
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        if (dateEl) dateEl.textContent = now.toLocaleDateString('id-ID', options);
+      }
+      setInterval(updateLiveClock, 1000);
+      updateLiveClock();
+
+      // Simulate QR Scan
+      window.simulateQrScan = function() {
+        showToast('Scanner Berhasil', 'Kode QR Dosen Berhasil Terverifikasi! Lokasi: Ruang Lab Komputer 3 Kampus Cikarang.', 'success');
+        const select = document.getElementById('presensiCourseSelect');
+        if (select) select.value = 'TI-501';
+      };
+
+      // Handle Submit
+      window.handleAttendanceSubmit = function(e) {
+        e.preventDefault();
+        const course = document.getElementById('presensiCourseSelect').value;
+        const status = document.querySelector('input[name="statusOption"]:checked').value;
+        const student = PelitaState.getActiveStudent();
+
+        showToast(
+          'Presensi Berhasil Tersimpan!', 
+          `Status: ${status} untuk mata kuliah ${course}. Dicatat atas nama ${student.name} (${student.nim}).`, 
+          'success'
+        );
+      };
+    });
+  </script>
+</body>
+</html>

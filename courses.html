@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mata Kuliah & Silabus | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Universitas Pelita Bangsa • Modul Perkuliahan Semester 5</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link active">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Mata Kuliah & Silabus</span>
+      </div>
+      <h1 class="page-title">Mata Kuliah & Silabus Perkuliahan</h1>
+      <p class="page-subtitle">
+        Pelajari modul perkuliahan terstandarisasi, pantau progres pertemuan 1 s/d 16, dan unduh materi kuliah resmi dari dosen pengampu Fakultas Teknik UPB.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Search & Filter Controls -->
+    <div class="courses-toolbar-clean">
+      <div class="courses-search-full">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="courseSearchInput" placeholder="Cari mata kuliah berdasarkan nama, kode (TI-501), atau nama dosen pengampu...">
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div class="filter-pills-wrap">
+          <button class="filter-btn active" data-category="all">Semua Program</button>
+          <button class="filter-btn" data-category="ti">Teknik Informatika</button>
+          <button class="filter-btn" data-category="dkv">Desain Grafis & UI/UX</button>
+          <button class="filter-btn" data-category="mb">Bisnis Digital</button>
+        </div>
+        <span style="font-size: 0.85rem; color: var(--cyan); font-weight: 600;" id="courseCountLabel">Menampilkan 6 Mata Kuliah Aktif</span>
+      </div>
+    </div>
+
+    <!-- Active Course Count & Info -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      
+      <span style="font-size: 0.85rem; color: var(--cyan); font-weight: 600;">Status Mahasiswa: <span class="student-name-val">Puput Novela</span> (22 SKS)</span>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="courses-grid" id="coursesContainer">
+      <!-- Generated via JS -->
+    </div>
+  </main>
+
+  <!-- Modal: Syllabus 16 Meetings -->
+  <div class="modal-overlay" id="courseModal">
+    <div class="modal-card modal-lg">
+      <button class="modal-close-btn" id="closeCourseModal">&times;</button>
+      <div id="courseModalContent">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('coursesContainer');
+      const searchInput = document.getElementById('courseSearchInput');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const countLabel = document.getElementById('courseCountLabel');
+      let currentFilter = 'all';
+
+      function renderCourses(courses) {
+        if (!container) return;
+        if (courses.length === 0) {
+          container.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-glass);">
+              <span style="font-size: 2.5rem; display: block; margin-bottom: 12px;">🔍</span>
+              <h3 style="color: #fff; margin-bottom: 8px;">Mata Kuliah Tidak Ditemukan</h3>
+              <p style="color: var(--text-muted); margin-bottom: 16px;">Tidak ada mata kuliah yang cocok dengan kata kunci pencarian Anda.</p>
+              <button class="btn btn-sm btn-outline" onclick="document.getElementById('courseSearchInput').value=''; filterAndRender();">Reset Pencarian</button>
+            </div>
+          `;
+          if (countLabel) countLabel.textContent = 'Menampilkan 0 Mata Kuliah';
+          return;
+        }
+
+        if (countLabel) countLabel.textContent = `Menampilkan ${courses.length} Mata Kuliah Aktif`;
+
+        container.innerHTML = courses.map(c => `
+          <div class="course-card" id="card-${c.id}">
+            <div class="course-card-header">
+              <span class="course-code">${c.code}</span>
+              <span class="badge badge-primary">${c.categoryLabel}</span>
+            </div>
+            
+            <h3 class="course-title">${c.title}</h3>
+            
+            <div class="course-lecturer-row">
+              <img src="${c.lecturer.avatar}" alt="${c.lecturer.name}" class="course-lecturer-img">
+              <div class="course-lecturer-meta">
+                <span class="course-lecturer-name">${c.lecturer.name}</span>
+                <span class="course-lecturer-title">${c.lecturer.title}</span>
+              </div>
+            </div>
+
+            <p class="course-desc">${c.description}</p>
+
+            <div style="background: rgba(0, 0, 0, 0.2); padding: 10px 14px; border-radius: var(--radius-md); margin-bottom: 16px; font-size: 0.8rem; color: var(--text-muted);">
+              <div>📍 <strong>Ruang:</strong> ${c.room}</div>
+              <div style="margin-top: 4px;">⏰ <strong>Waktu:</strong> ${c.schedule}</div>
+            </div>
+
+            <div class="course-progress-wrap">
+              <div class="progress-labels">
+                <span class="progress-label-text">Progres Perkuliahan</span>
+                <span class="progress-val-text" id="val-${c.id}">${c.progress}%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="fill-${c.id}" style="width: ${c.progress}%;"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+                <span id="meetings-${c.id}">${c.completedMeetings} dari ${c.totalMeetings} Pertemuan</span>
+                <span>${c.sks} SKS</span>
+              </div>
+            </div>
+
+            <div class="course-actions">
+              <button class="btn btn-sm btn-primary" onclick="advanceCourse('${c.id}')" title="Tandai 1 pertemuan selesai">
+                Lanjut Belajar +
+              </button>
+              <button class="btn btn-sm btn-outline" onclick="openSyllabusModal('${c.id}')">
+                Silabus 16 Sesi
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function filterAndRender() {
+        const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        const filtered = PELITA_STORE.courses.filter(c => {
+          const matchCat = currentFilter === 'all' || c.category === currentFilter;
+          const matchQuery = !query || 
+            c.title.toLowerCase().includes(query) || 
+            c.code.toLowerCase().includes(query) || 
+            c.lecturer.name.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+        renderCourses(filtered);
+      }
+
+      // Filter Buttons
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-category');
+          filterAndRender();
+        });
+      });
+
+      // Search input listener
+      if (searchInput) {
+        searchInput.addEventListener('input', filterAndRender);
+      }
+
+      // Advance course function
+      window.advanceCourse = function(courseId) {
+        const course = PELITA_STORE.courses.find(c => c.id === courseId);
+        if (!course) return;
+
+        if (course.completedMeetings < course.totalMeetings) {
+          course.completedMeetings += 1;
+          course.progress = Math.round((course.completedMeetings / course.totalMeetings) * 100);
+          
+          const fill = document.getElementById(`fill-${course.id}`);
+          const val = document.getElementById(`val-${course.id}`);
+          const meetings = document.getElementById(`meetings-${course.id}`);
+
+          if (fill) fill.style.width = `${course.progress}%`;
+          if (val) val.textContent = `${course.progress}%`;
+          if (meetings) meetings.textContent = `${course.completedMeetings} dari ${course.totalMeetings} Pertemuan`;
+
+          showToast('Progres Diperbarui', `Pertemuan ke-${course.completedMeetings} untuk "${course.title}" selesai dipelajari! (+15 XP)`, 'success');
+        } else {
+          showToast('Mata Kuliah Selesai', `Seluruh 16 pertemuan untuk "${course.title}" telah diselesaikan! Siap mengikuti UAS.`, 'info');
+        }
+      };
+
+      // Open Syllabus Modal
+      window.openSyllabusModal = function(courseId) {
+        const course = PELITA_STORE.courses.find(c => c.id === courseId);
+        if (!course) return;
+
+        const modal = document.getElementById('courseModal');
+        const content = document.getElementById('courseModalContent');
+        if (!modal || !content) return;
+
+        content.innerHTML = `
+          <div class="modal-header">
+            <span class="badge badge-primary" style="margin-bottom: 8px;">${course.code} • ${course.sks} SKS</span>
+            <h3 class="modal-title">${course.title}</h3>
+            <p class="modal-subtitle">Dosen Pengampu: <strong>${course.lecturer.name}</strong> (${course.lecturer.email})</p>
+          </div>
+          <div class="modal-body" style="max-height: 480px; overflow-y: auto; padding-right: 8px;">
+            <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 20px;">
+              <h5 style="color: #fff; margin-bottom: 6px;">Deskripsi Pembelajaran:</h5>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">${course.description}</p>
+            </div>
+            
+            <h4 style="font-size: 1.05rem; color: #fff; margin-bottom: 14px;">Silabus 16 Pertemuan Perkuliahan:</h4>
+            <div class="syllabus-list">
+              ${course.syllabus.map(s => `
+                <div class="syllabus-item" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-glass); margin-bottom: 8px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 0.8rem; font-weight: 700; background: ${s.status === 'completed' ? 'rgba(34, 197, 94, 0.2)' : s.status === 'current' ? 'rgba(6, 182, 212, 0.2)' : 'rgba(255, 255, 255, 0.05)'}; color: ${s.status === 'completed' ? '#4ade80' : s.status === 'current' ? 'var(--cyan)' : 'var(--text-muted)'};">
+                      ${s.status === 'completed' ? '✓' : s.meeting}
+                    </span>
+                    <div>
+                      <div style="font-size: 0.92rem; font-weight: 600; color: #fff;">Pertemuan ${s.meeting}: ${s.title}</div>
+                      <span style="font-size: 0.75rem; color: ${s.status === 'completed' ? '#4ade80' : s.status === 'current' ? 'var(--cyan)' : 'var(--text-muted)'}; text-transform: uppercase;">
+                        ● ${s.status === 'completed' ? 'Selesai Dipelajari' : s.status === 'current' ? 'Sedang Berlangsung' : 'Terkunci'}
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <button class="btn btn-xs btn-outline" onclick="showToast('Unduh Materi', 'Mengunduh Modul Pertemuan ${s.meeting} (${course.code}).pdf', 'info')">
+                      Unduh PDF
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid var(--border-glass); padding-top: 16px;">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Mata Kuliah Semester 5 • Universitas Pelita Bangsa</span>
+            <button class="btn btn-sm btn-primary" onclick="document.getElementById('courseModal').classList.remove('active')">Tutup Silabus</button>
+          </div>
+        `;
+
+        modal.classList.add('active');
+      };
+
+      const closeBtn = document.getElementById('closeCourseModal');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          document.getElementById('courseModal').classList.remove('active');
+        });
+      }
+
+      // Initial Render
+      filterAndRender();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Akun Mahasiswa | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+
+  <!-- Simple Header -->
+  <header style="padding: 20px 0; border-bottom: 1px solid var(--border-glass);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <a href="index.html" class="btn btn-sm btn-outline">← Kembali ke Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Main Section -->
+  <main class="login-page-wrap">
+    <div class="login-glass-box">
+      <!-- Logo & Title -->
+      <div style="text-align: center; margin-bottom: 28px;">
+        <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" style="width: 70px; height: 70px; margin-bottom: 12px; filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.3));">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin: 0 0 6px 0;">Masuk ke PelitaNext</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+          Portal Autentikasi Akademik Universitas Pelita Bangsa
+        </p>
+      </div>
+
+      <!-- Quick 1-Click Demo Login -->
+      <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: var(--radius-md); padding: 14px; margin-bottom: 24px;">
+        <span style="font-size: 0.75rem; color: var(--cyan); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 8px;">
+          ⚡ Akses Masuk Instan (Demo Akademik):
+        </span>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-sm btn-outline" style="width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;" onclick="quickLogin('puput')">
+            <span>👩‍🎓 <strong>Puput Novela</strong> (NIM: 312410470)</span>
+            
+          </button>
+          <button class="btn btn-sm btn-outline" style="width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;" onclick="quickLogin('hyunsuk')">
+            <span>🧑‍🎓 <strong>Choi Hyunsuk</strong> (NIM: 312410499)</span>
+            <span class="badge badge-primary">Exchange</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <div style="flex: 1; height: 1px; background: var(--border-glass);"></div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">atau gunakan akun siakad</span>
+        <div style="flex: 1; height: 1px; background: var(--border-glass);"></div>
+      </div>
+
+      <!-- Standard Form -->
+      <form onsubmit="handleManualLogin(event)">
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">Nomor Induk Mahasiswa (NIM) / Email:</label>
+          <input type="text" id="loginNimInput" value="312410470" required style="width: 100%; padding: 12px 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #fff; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">Kata Sandi (Password):</label>
+          <input type="password" id="loginPasswordInput" value="pelitabangsa2026" required style="width: 100%; padding: 12px 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #fff; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 24px;">
+          <label style="color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" checked> Ingat Akun Saya
+          </label>
+          <a href="#" style="color: var(--cyan); text-decoration: none;" onclick="showToast('Bantuan Sandi', 'Silakan hubungi helpdesk BAAK UPB untuk reset sandi Anda.', 'info')">Lupa Sandi?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 0.95rem;">
+          Masuk ke Portal LMS →
+        </button>
+      </form>
+
+      <!-- Security Stamp -->
+      <div style="text-align: center; margin-top: 24px; font-size: 0.75rem; color: var(--text-muted);">
+        🔒 Terenkripsi SSL 256-Bit • Server BAAK Kampus Cikarang
+      </div>
+    </div>
+  </main>
+
+  <!-- Simple Footer -->
+  <footer style="padding: 16px 0; border-top: 1px solid var(--border-glass); text-align: center; font-size: 0.78rem; color: var(--text-muted);">
+    <div class="container">
+      &copy; 2026 Universitas Pelita Bangsa. Portal Dikembangkan oleh <strong>Puput Novela (NIM: 312410470)</strong>.
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    function quickLogin(studentId) {
+      PelitaState.setActiveStudentId(studentId);
+      const student = PELITA_STORE.students[studentId];
+      showToast('Autentikasi Berhasil', `Selamat datang kembali, ${student.name}! Mengalihkan ke dashboard...`, 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 800);
+    }
+
+    function handleManualLogin(e) {
+      e.preventDefault();
+      const nim = document.getElementById('loginNimInput').value.trim();
+      if (nim === '312410499') {
+        quickLogin('hyunsuk');
+      } else {
+        quickLogin('puput');
+      }
+    }
+  </script>
+</body>
+</html>

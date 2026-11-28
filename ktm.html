@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KTM Digital Holografik | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Identitas Mahasiswa Resmi Terakreditasi • Universitas Pelita Bangsa</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link active">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner no-print">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>KTM Digital Holografik</span>
+      </div>
+      <h1 class="page-title">Kartu Tanda Mahasiswa (KTM) Digital 3D</h1>
+      <p class="page-subtitle">
+        Kartu pintar identitas akademik resmi sivitas Universitas Pelita Bangsa dengan simulasi efek kilau 3D, sensor EMV chip, NFC, kode batang barcode, dan stempel tanda air keaslian karya.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Switcher & Action Toolbar -->
+    <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Pilih KTM Mahasiswa:</span>
+        <button class="btn btn-sm btn-outline active" data-switch-student="puput">👩‍🎓 Puput Novela</button>
+        <button class="btn btn-sm btn-outline" data-switch-student="hyunsuk">🧑‍🎓 Choi Hyunsuk</button>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-sm btn-secondary" onclick="toggleKtmFlip()">
+          🔄 Balik Kartu (Depan / Belakang)
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="window.print()">
+          🖨️ Cetak / Unduh e-KTM (PDF)
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Holographic Card Showcase -->
+    <div class="ktm-showcase-wrap">
+      <div class="ktm-card-3d" id="ktmCard3D" onclick="toggleKtmFlip()">
+        <!-- FRONT SIDE -->
+        <div class="ktm-face front">
+          <!-- Holographic Shimmer Effect -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(125deg, transparent 30%, rgba(6, 182, 212, 0.15) 50%, transparent 70%); pointer-events: none;"></div>
+          
+          <!-- Top Row: Logo UPB & University Info -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" style="width: 44px; height: 44px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));">
+              <div>
+                <span style="font-size: 0.65rem; color: var(--cyan); letter-spacing: 0.1em; display: block; font-weight: 700;">KARTU TANDA MAHASISWA</span>
+                <strong style="font-size: 0.95rem; color: #fff; letter-spacing: 0.05em; display: block;">UNIVERSITAS PELITA BANGSA</strong>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <!-- NFC Wave Symbol -->
+              <span style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.7);" title="Contactless Smart Card">📶</span>
+              
+            </div>
+          </div>
+
+          <!-- Middle Row: EMV Chip & Details -->
+          <div style="display: grid; grid-template-columns: 85px 1fr; gap: 16px; align-items: center; margin-bottom: 14px;">
+            <!-- Student Photo -->
+            <div style="position: relative;">
+              <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="student-avatar-img" style="width: 85px; height: 105px; object-fit: cover; border-radius: 10px; border: 2px solid var(--cyan); box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+              <span style="position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; background: var(--cyan); color: #080d1a; font-weight: 800; padding: 1px 6px; border-radius: 9999px; white-space: nowrap;">TI S1</span>
+            </div>
+
+            <!-- Student Bio & EMV Chip -->
+            <div>
+              <!-- Metallic Chip Simulation -->
+              <div style="width: 36px; height: 28px; background: linear-gradient(135deg, #d4af37, #fef08a, #d4af37); border-radius: 6px; border: 1px solid rgba(0,0,0,0.2); margin-bottom: 8px; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0,0,0,0.3);"></div>
+                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.3);"></div>
+              </div>
+
+              <h3 style="font-size: 1.15rem; color: #fff; margin: 0 0 2px 0; font-weight: 800;" class="student-name-val">Puput Novela</h3>
+              <p style="font-size: 0.85rem; color: var(--cyan); font-family: 'Consolas', monospace; margin: 0 0 4px 0; font-weight: 700;">
+                NIM: <span class="student-nim-val">312410470</span>
+              </p>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0 0 2px 0;" class="student-prodi-val">
+                Teknik Informatika (S1)
+              </p>
+              <p style="font-size: 0.72rem; color: var(--text-muted); margin: 0;">
+                Fakultas Teknik • Berlaku s/d: <strong>Agustus 2028</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Barcode & Watermark Stamp -->
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px;">
+            <!-- Barcode Simulation -->
+            <div style="background: #fff; padding: 4px 8px; border-radius: 4px; display: inline-block;">
+              <div style="height: 22px; width: 180px; background: repeating-linear-gradient(90deg, #000 0, #000 2px, transparent 2px, transparent 4px, #000 4px, #000 7px, transparent 7px, transparent 9px, #000 9px, #000 13px, transparent 13px, transparent 15px);"></div>
+              <span style="font-family: 'Consolas', monospace; font-size: 0.65rem; color: #000; letter-spacing: 0.15em; display: block; text-align: center;" class="student-nim-val">312410470</span>
+            </div>
+
+            <div style="text-align: right;">
+              
+              <span style="font-size: 0.58rem; color: var(--text-muted);">Kampus Cikarang • MEGAH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK SIDE -->
+        <div class="ktm-face back">
+          <!-- Magnetic Stripe -->
+          <div class="ktm-mag-stripe"></div>
+
+          <!-- Content on back -->
+          <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
+            <strong style="color: #fff; display: block; margin-bottom: 4px; font-size: 0.85rem;">KETENTUAN KARTU TANDA MAHASISWA:</strong>
+            <ol style="margin: 0; padding-left: 16px; font-size: 0.72rem;">
+              <li>Kartu ini adalah tanda pengenal resmi mahasiswa Universitas Pelita Bangsa.</li>
+              <li>Wajib dibawa saat mengikuti perkuliahan, ujian UTS/UAS, dan praktikum lab.</li>
+              <li>Dapat digunakan untuk akses perpustakaan, pintu masuk kampus, dan presensi RFID.</li>
+              <li>Jika kartu hilang atau rusak, segera lapor ke BAAK Kampus Cikarang.</li>
+            </ol>
+          </div>
+
+          <!-- Signatures & QR -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 12px;">
+            <div>
+              <span style="font-size: 0.68rem; color: var(--text-muted); display: block;">Rektor Universitas Pelita Bangsa</span>
+              <strong style="color: #fff; font-size: 0.8rem; text-decoration: underline;">Hamzah M. Mardi Putra, S.K.M., M.M.</strong>
+            </div>
+
+            <!-- QR Code Simulation -->
+            <div style="width: 50px; height: 50px; background: #fff; padding: 4px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+              🏁
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description & Features of KTM -->
+    <div class="card no-print" style="padding: 28px; max-width: 780px; margin: 0 auto;">
+      <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+        <span>ℹ️</span> Fitur Kartu Tanda Mahasiswa Digital
+      </h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-size: 0.85rem; color: var(--text-muted);">
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+          <strong style="color: #fff; display: block; margin-bottom: 4px;">💳 Smart Chip & NFC:</strong>
+          Terintegrasi sensor presensi otomatis laboratorium komputer Gedung B.
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+          <strong style="color: #fff; display: block; margin-bottom: 4px;">📖 Akses Perpustakaan:</strong>
+          Peminjaman buku digital dan fisik di perpustakaan pusat UPB Cikarang.
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+          <strong style="color: #fff; display: block; margin-bottom: 4px;">🔒 Watermark Keaslian:</strong>
+          Tanda air resmi terverifikasi atas nama pencipta <strong>Puput Novela</strong>.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    function toggleKtmFlip() {
+      const card = document.getElementById('ktmCard3D');
+      if (card) {
+        card.classList.toggle('flipped');
+        showToast('KTM Diputar', card.classList.contains('flipped') ? 'Melihat tampak belakang KTM' : 'Melihat tampak depan KTM', 'info');
+      }
+    }
+  </script>
+</body>
+</html>

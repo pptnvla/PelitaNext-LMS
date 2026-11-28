@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Perkuliahan & Ruangan | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Jadwal Kuliah Semester Ganjil 2026/2027 • Kampus Cikarang</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link active">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="presensi.html" class="dropdown-item">📝 Status Kehadiran</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Jadwal Perkuliahan</span>
+      </div>
+      <h1 class="page-title">Jadwal Kuliah & Ruangan Perkuliahan</h1>
+      <p class="page-subtitle">
+        Pantau agenda perkuliahan mingguan (Senin s/d Sabtu), ruangan teori & laboratorium di Kampus Cikarang, serta tautan telekonferensi Zoom kelas daring.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Day Filter Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+      <div class="schedule-day-tabs" style="margin-bottom: 0;">
+        <button class="day-tab-btn active" data-day="all">Semua Hari</button>
+        <button class="day-tab-btn" data-day="senin">Senin</button>
+        <button class="day-tab-btn" data-day="selasa">Selasa</button>
+        <button class="day-tab-btn" data-day="rabu">Rabu</button>
+        <button class="day-tab-btn" data-day="kamis">Kamis</button>
+        <button class="day-tab-btn" data-day="jumat">Jumat</button>
+        <button class="day-tab-btn" data-day="sabtu">Sabtu</button>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-sm btn-outline" onclick="showToast('Ekspor Kalender', 'Jadwal berhasil diekspor ke format Google Calendar / iCal (.ics)', 'success')">
+          📅 Ekspor ke Google Calendar
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout Grid: Left (Schedule Cards) & Right (Academic Calendar) -->
+    <div class="dashboard-columns-grid">
+      <!-- Schedule List -->
+      <div id="scheduleContainer">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Right Column: Campus Buildings & Academic Calendar -->
+      <div>
+        <!-- Card 1: Gedung & Lokasi Kampus UPB -->
+        <div class="card" style="padding: 24px; margin-bottom: 24px;">
+          <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+            <span>🏢</span> Denah Lokasi Kampus UPB
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--text-muted);">
+            <div style="background: rgba(255, 255, 255, 0.03); padding: 10px 14px; border-radius: var(--radius-md); border-left: 3px solid var(--cyan);">
+              <strong style="color: #fff;">Gedung B (Laboratorium IT):</strong><br>
+              Lab Komputer 1, 2, 3 (Lt. 2) • Khusus Praktikum Desktop & Jaringan
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); padding: 10px 14px; border-radius: var(--radius-md); border-left: 3px solid var(--blue);">
+              <strong style="color: #fff;">Gedung A (Ruang Teori):</strong><br>
+              Ruang 204, 301, 402 • Kelas Teori & Rekayasa Perangkat Lunak
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); padding: 10px 14px; border-radius: var(--radius-md); border-left: 3px solid #a855f7;">
+              <strong style="color: #fff;">Gedung C (Studio Kreatif):</strong><br>
+              Studio Multimedia & Desain UI/UX (Lt. 1)
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Kalender Akademik 2026/2027 -->
+        <div class="card" style="padding: 24px;">
+          <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+            <span>🗓️</span> Agenda Akademik Semester 5
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.82rem;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Kuliah Perdana</span>
+              <span style="color: #fff; font-weight: 600;">1 September 2026</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">UTS Ganjil</span>
+              <span style="color: #4ade80; font-weight: 600;">20 - 31 Oktober 2026 (Selesai)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Batas Pengumpulan Tugas Akhir</span>
+              <span style="color: #fb7185; font-weight: 600;">28 Desember 2026</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">UAS Ganjil 2026/2027</span>
+              <span style="color: var(--cyan); font-weight: 700;">12 - 24 Januari 2027</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Pengisian KRS Genap</span>
+              <span style="color: #fff; font-weight: 600;">1 - 10 Februari 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Virtual Classroom Zoom Simulation -->
+  <div class="modal-overlay" id="zoomModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeZoomModal">&times;</button>
+      <div class="modal-header">
+        <span class="badge badge-success" style="margin-bottom: 8px;">● Zoom Room Live</span>
+        <h3 class="modal-title" id="zoomModalTitle">Kelas Virtual UPB</h3>
+        <p class="modal-subtitle" id="zoomModalLecturer">Dosen Pengampu</p>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 24px 0;">
+        <div style="width: 100px; height: 100px; margin: 0 auto 16px; border-radius: 50%; background: rgba(37, 99, 235, 0.15); border: 2px solid var(--blue); display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">
+          📹
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+          Menghubungkan ke Ruang Kuliah Virtual Resmi Universitas Pelita Bangsa untuk mata kuliah <strong id="zoomSubjectText" class="text-cyan">TI-501</strong>.
+        </p>
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: var(--radius-md); font-family: 'Consolas', monospace; font-size: 0.85rem; color: #4ade80; margin-bottom: 24px;">
+          Status: Mikrofon & Kamera Mahasiswa Terverifikasi (NIM: <span class="student-nim-val">312410470</span>)
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Zoom Virtual', 'Anda telah masuk ke sesi kuliah online bersama dosen.', 'success'); document.getElementById('zoomModal').classList.remove('active');">
+          Masuk Ruang Kelas Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya Kampus: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('scheduleContainer');
+      const tabs = document.querySelectorAll('.day-tab-btn');
+      let currentDay = 'all';
+
+      function renderSchedule(dayFilter) {
+        if (!container) return;
+        const days = dayFilter === 'all' 
+          ? ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu']
+          : [dayFilter];
+
+        let html = '';
+        let totalClasses = 0;
+
+        days.forEach(day => {
+          const list = PELITA_STORE.schedule[day] || [];
+          if (list.length > 0) {
+            totalClasses += list.length;
+            const dayCap = day.charAt(0).toUpperCase() + day.slice(1);
+            html += `
+              <div style="margin-bottom: 24px;">
+                <h3 style="font-size: 1.15rem; color: var(--cyan); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span>🗓️</span> Hari ${dayCap}
+                </h3>
+                ${list.map(s => `
+                  <div class="schedule-card-row">
+                    <div class="schedule-time-box">
+                      <span class="time-val">${s.time}</span>
+                      <span class="time-type">${s.type}</span>
+                    </div>
+                    <div class="schedule-main-info">
+                      <h4>${s.subject}</h4>
+                      <div class="schedule-meta-chips">
+                        <span>🏷️ ${s.code}</span>
+                        <span>📍 ${s.room}</span>
+                        <span>👨‍🏫 ${s.lecturer}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <button class="btn btn-sm ${s.statusType === 'live' ? 'btn-primary' : 'btn-outline'}" onclick="openZoomSimulation('${s.code}', '${s.subject}', '${s.lecturer}')">
+                        ${s.statusType === 'live' ? '📹 Gabung Kelas Live' : '🔗 Tautan Zoom'}
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        });
+
+        if (totalClasses === 0) {
+          html = `
+            <div style="text-align: center; padding: 48px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-glass);">
+              <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🏖️</span>
+              <h3 style="color: #fff; margin-bottom: 6px;">Tidak Ada Jadwal Kuliah</h3>
+              <p style="color: var(--text-muted);">Hari ini bebas dari perkuliahan tatap muka. Anda dapat menggunakan waktu untuk belajar mandiri.</p>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentDay = tab.getAttribute('data-day');
+          renderSchedule(currentDay);
+        });
+      });
+
+      window.openZoomSimulation = function(code, subject, lecturer) {
+        const modal = document.getElementById('zoomModal');
+        const title = document.getElementById('zoomModalTitle');
+        const lec = document.getElementById('zoomModalLecturer');
+        const sub = document.getElementById('zoomSubjectText');
+
+        if (title) title.textContent = `${subject} (${code})`;
+        if (lec) lec.textContent = `Dosen Pengampu: ${lecturer}`;
+        if (sub) sub.textContent = `${subject}`;
+
+        if (modal) modal.classList.add('active');
+      };
+
+      const closeZoom = document.getElementById('closeZoomModal');
+      if (closeZoom) {
+        closeZoom.addEventListener('click', () => {
+          document.getElementById('zoomModal').classList.remove('active');
+        });
+      }
+
+      renderSchedule('all');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="PelitaNext LMS - Portal Pembelajaran Daring Universitas Pelita Bangsa (UPB). Created by Puput Novela (NIM: 312410470).">
+  <title>PelitaNext LMS | Universitas Pelita Bangsa (UPB) - Cyber Portal</title>
+
+  <!-- Favicon Logo UPB -->
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= TOP ANNOUNCEMENT & STATUS BAR ================= -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Kampus Cikarang • Budaya Kampus: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih,
+          Adaptif, Harmonis)</span>
+
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top" title="Ganti Profil Mahasiswa">
+          <span style="font-size: 0.75rem; color: var(--text-muted); margin-right: 4px;">Akun Aktif:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">👩‍🎓 Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">🧑‍🎓 Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <!-- Logo & Kampus Brand -->
+      <a href="index.html" class="brand-link" title="PelitaNext LMS - Beranda">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo Universitas Pelita Bangsa" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <!-- Navigation Menu (Links to Dedicated Subpages) -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Ganti Tema Tampilan"
+          title="Ganti Mode Gelap / Terang">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+
+        <!-- User Profile Dropdown Button -->
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn" title="Menu Pengguna">
+            <img src="assets/puput-novela.jpeg" alt="Foto Profil" class="user-nav-avatar student-avatar-img">
+            <div class="user-nav-meta">
+              <span class="user-nav-name student-name-val">Puput Novela</span>
+              <span class="user-nav-role student-nim-val">NIM: 312410470</span>
+            </div>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <div class="dropdown-header">
+              <span class="dropdown-user-name student-name-val">Puput Novela</span>
+              <span class="dropdown-user-nim student-nim-val">312410470</span>
+              <span class="dropdown-user-badge student-role-badge">Mahasiswi Berprestasi</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="presensi.html" class="dropdown-item">📝 Status Kehadiran Kuliah</a>
+            <a href="tugas.html" class="dropdown-item">📤 Pengumpulan Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" style="display: flex; flex-direction: column; gap: 6px; padding: 10px 16px;">
+              <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Alihkan Akun
+                Mahasiswa:</span>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-xs btn-outline" data-switch-student="puput" style="flex: 1;">Puput</button>
+                <button class="btn btn-xs btn-outline" data-switch-student="hyunsuk" style="flex: 1;">Hyunsuk</button>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Buka Menu Navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION WITH AURORA GLOW & WATERMARK ================= -->
+  <section class="hero-section" id="hero">
+
+
+    <div class="container hero-inner">
+      <!-- Left Column: Welcome & Quick CTAs -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">PelitaNext LMS v3.0 • Cyber Edition</span>
+        </div>
+
+        <h1 class="hero-title">
+          Portal Pembelajaran Daring <br>
+          <span class="text-gradient">Universitas Pelita Bangsa</span>
+        </h1>
+
+        <p class="hero-description">
+          Selamat datang, <strong class="student-name-val text-cyan">Puput Novela</strong>! Platform akademik digital
+          terintegrasi untuk mendukung kegiatan perkuliahan, praktikum laboratorium, jadwal kelas, tugas proyek, dan
+          sertifikasi akademik Anda.
+        </p>
+
+        <!-- Student Switcher Bar -->
+        <div class="hero-switcher-box">
+          <span class="switcher-label">PILIH PROFIL MAHASISWA:</span>
+          <div class="switcher-pills">
+            <button class="switcher-pill active" data-switch-student="puput">
+              <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="pill-avatar">
+              <div class="pill-meta">
+                <span class="pill-name">Puput Novela</span>
+                <span class="pill-sub">NIM: 312410470 • TI S1</span>
+              </div>
+            </button>
+            <button class="switcher-pill" data-switch-student="hyunsuk">
+              <img src="assets/hyunsuk-treasure.jpg" alt="Choi Hyunsuk" class="pill-avatar">
+              <div class="pill-meta">
+                <span class="pill-name">Choi Hyunsuk</span>
+                <span class="pill-sub">NIM: 312410499 • Exchange</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick CTAs -->
+        <div class="hero-cta-group">
+          <a href="courses.html" class="btn btn-primary btn-lg">
+            <span>📚 Masuk Mata Kuliah</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="presensi.html" class="btn btn-secondary btn-lg">
+            <span>📝 Presensi Kehadiran</span>
+          </a>
+          <a href="ktm.html" class="btn btn-outline btn-lg">
+            <span>🎴 Buka KTM Digital</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num student-ipk-val">3.92</span>
+            <span class="hero-stat-label">Indeks Prestasi Kumulatif</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num student-sks-val">114 SKS</span>
+            <span class="hero-stat-label">Total SKS Terakreditasi</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num text-success">96%</span>
+            <span class="hero-stat-label">Tingkat Kehadiran (Aman)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Hologram Dashboard Preview Card -->
+      <div class="hero-dashboard-preview">
+        <div class="dashboard-preview-card">
+
+
+          <div class="preview-card-header">
+            <div class="preview-user-badge">
+              <img src="assets/puput-novela.jpeg" alt="Foto Profil" class="preview-avatar student-avatar-img">
+              <div class="preview-user-info">
+                <h4 class="preview-name student-name-val">Puput Novela</h4>
+                <p class="preview-nim student-nim-val">NIM: 312410470</p>
+                <span class="badge badge-verified">✓ Terverifikasi BAAK UPB</span>
+              </div>
+            </div>
+            <div class="preview-card-logo">
+              <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="preview-upb-logo">
+            </div>
+          </div>
+
+          <div class="preview-card-body">
+            <div class="info-row">
+              <span class="info-label">Program Studi:</span>
+              <span class="info-val student-prodi-val">Teknik Informatika (S1)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Semester & Kelas:</span>
+              <span class="info-val">Semester 5 • TI.22.C.5</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Status Akademik:</span>
+              <span class="info-val text-success">● Aktif (Penerima Beasiswa)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Mata Kuliah Utama:</span>
+              <span class="info-val text-cyan">Pemrograman Visual Desktop</span>
+            </div>
+          </div>
+
+          <div class="preview-card-footer">
+            <div class="preview-actions">
+              <a href="transkrip.html" class="btn btn-sm btn-primary">Lihat Transkrip Nilai</a>
+              <a href="ktm.html" class="btn btn-sm btn-outline">Detail KTM 3D</a>
+            </div>
+            <span class="preview-timestamp">T.A. Ganjil 2026/2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTAL NAVIGATION GRID (DEDICATED SUBPAGES) ================= -->
+  <section class="section portal-nav-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">LAYANAN MULTI-HALAMAN</span>
+        <h2 class="section-title">Jelajahi Portal Akademik PelitaNext</h2>
+        <p class="section-subtitle">
+          Setiap modul di bawah ini memiliki <strong>halaman mandiri yang berfungsi penuh</strong>. Klik modul yang Anda
+          butuhkan untuk langsung masuk ke halaman khusus.
+        </p>
+      </div>
+
+      <div class="portal-nav-grid">
+        <!-- 1. Mata Kuliah & Silabus -->
+        <a href="courses.html" class="portal-card" style="--card-accent: #06b6d4;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">📚</div>
+            <span class="portal-card-badge">6 Mata Kuliah</span>
+          </div>
+          <h3 class="portal-card-title">Mata Kuliah & Silabus</h3>
+          <p class="portal-card-desc">
+            Akses modul perkuliahan lengkap, silabus 16 pertemuan, progress pembelajaran, materi PDF, dan diskusi dosen
+            pengampu.
+          </p>
+          <div class="portal-card-footer">
+            <span>Masuk ke Halaman Mata Kuliah</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 2. Jadwal Perkuliahan -->
+        <a href="jadwal.html" class="portal-card" style="--card-accent: #2563eb;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">📅</div>
+            <span class="portal-card-badge">Senin - Sabtu</span>
+          </div>
+          <h3 class="portal-card-title">Jadwal Perkuliahan</h3>
+          <p class="portal-card-desc">
+            Agenda jadwal kuliah mingguan, peta ruangan (Lab Komputer 3 Gedung B), dan tombol gabung langsung ke kelas
+            online Zoom UPB.
+          </p>
+          <div class="portal-card-footer">
+            <span>Lihat Jadwal Mingguan</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 3. Presensi Kehadiran Digital -->
+        <a href="presensi.html" class="portal-card" style="--card-accent: #22c55e;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">📝</div>
+            <span class="portal-card-badge" style="color: #4ade80; border-color: rgba(34, 197, 94, 0.3);">GPS
+              Verified</span>
+          </div>
+          <h3 class="portal-card-title">Presensi Kehadiran Digital</h3>
+          <p class="portal-card-desc">
+            Sistem absensi cepat dengan jam digital live, verifikasi koordinat Kampus Cikarang, simulasi scanner kamera,
+            dan rekap persentase.
+          </p>
+          <div class="portal-card-footer">
+            <span>Buka Presensi Digital</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 4. Portal Pengumpulan Tugas -->
+        <a href="tugas.html" class="portal-card" style="--card-accent: #f43f5e;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">📤</div>
+            <span class="portal-card-badge" style="color: #fb7185; border-color: rgba(244, 63, 94, 0.3);">2 Tugas
+              Aktif</span>
+          </div>
+          <h3 class="portal-card-title">Pengumpulan Tugas & Proyek</h3>
+          <p class="portal-card-desc">
+            Dropzone pengumpulan berkas (ZIP, PDF, DOCX), cek sisa waktu deadline tugas Pemrograman Visual Desktop, dan
+            bukti tanda terima.
+          </p>
+          <div class="portal-card-footer">
+            <span>Buka Portal Tugas</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 5. Transkrip & KHS Nilai -->
+        <a href="transkrip.html" class="portal-card" style="--card-accent: #eab308;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">📊</div>
+            <span class="portal-card-badge" style="color: #facc15; border-color: rgba(234, 179, 8, 0.3);">IPK:
+              3.92</span>
+          </div>
+          <h3 class="portal-card-title">Transkrip & KHS Nilai</h3>
+          <p class="portal-card-desc">
+            Lembar Kartu Hasil Studi resmi semester 5, kalkulator simulasi IPK interaktif, data SKS kumulatif, dan fitur
+            cetak dokumen resmi PDF.
+          </p>
+          <div class="portal-card-footer">
+            <span>Lihat Transkrip Lengkap</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 6. KTM Digital Holografik -->
+        <a href="ktm.html" class="portal-card" style="--card-accent: #a855f7;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">🎴</div>
+            <span class="portal-card-badge" style="color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">Hologram
+              3D</span>
+          </div>
+          <h3 class="portal-card-title">KTM Digital Holografik</h3>
+          <p class="portal-card-desc">
+            Kartu Tanda Mahasiswa interaktif 3D dengan efek putar (flip depan/belakang), barcode, QR code verifikasi
+            BAAK, chip EMV, dan cetak kartu.
+          </p>
+          <div class="portal-card-footer">
+            <span>Buka KTM 3D Interaktif</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 7. Study Hub & Kuis Harian -->
+        <a href="tools.html" class="portal-card" style="--card-accent: #06b6d4;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">⏱️</div>
+            <span class="portal-card-badge">Fokus Pomodoro</span>
+          </div>
+          <h3 class="portal-card-title">Study Hub & Kuis AI</h3>
+          <p class="portal-card-desc">
+            Timer fokus belajar Pomodoro 25:00, kuis harian seputar Pemrograman Visual Desktop dengan poin XP akademik,
+            dan scratchpad koding.
+          </p>
+          <div class="portal-card-footer">
+            <span>Buka Study Tools</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+
+        <!-- 8. Portal Masuk Akun -->
+        <a href="login.html" class="portal-card" style="--card-accent: #3b82f6;">
+          <div class="portal-card-top">
+            <div class="portal-card-icon">🔐</div>
+            <span class="portal-card-badge">Single Sign-On</span>
+          </div>
+          <h3 class="portal-card-title">Portal SSO Sivitas UPB</h3>
+          <p class="portal-card-desc">
+            Halaman autentikasi resmi dengan akses demo 1-klik untuk akun Puput Novela, Choi Hyunsuk, dan dosen
+            pembimbing.
+          </p>
+          <div class="portal-card-footer">
+            <span>Buka Portal Masuk</span>
+            <div class="portal-card-arrow">→</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECENT ACTIVITIES & QUICK DEADLINES PREVIEW ================= -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="dashboard-columns-grid">
+        <!-- Left: Upcoming Deadlines & Class -->
+        <div class="card" style="padding: 28px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="font-size: 1.25rem; color: #fff; margin: 0;">🔔 Tugas Kuliah Mendatang</h3>
+            <a href="tugas.html" class="btn btn-xs btn-outline">Lihat Semua Tugas →</a>
+          </div>
+
+          <div class="tasks-preview-list" style="display: flex; flex-direction: column; gap: 16px;">
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass);">
+              <div>
+                <span class="badge badge-primary" style="margin-bottom: 6px;">TI-501 • Visual Desktop</span>
+                <h4 style="font-size: 1rem; color: #fff; margin: 4px 0;">Tugas Praktikum 4: GUI Desktop Terintegrasi
+                </h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Dosen: Dr. Ir. Hendra Wijaya, M.T. •
+                  Bobot: 20%</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="task-countdown-badge">⏳ 5 Des 2026</span>
+                <div style="margin-top: 8px;">
+                  <a href="tugas.html" class="btn btn-xs btn-primary">Kumpulkan</a>
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass);">
+              <div>
+                <span class="badge badge-accent" style="margin-bottom: 6px;">TI-502 • AI & ML</span>
+                <h4 style="font-size: 1rem; color: #fff; margin: 4px 0;">Tugas Riset: Klasifikasi Citra CNN</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Dosen: Prof. Siti Aminah, Ph.D. •
+                  Bobot: 15%</p>
+              </div>
+              <div style="text-align: right;">
+                <span class="task-countdown-badge">⏳ 8 Des 2026</span>
+                <div style="margin-top: 8px;">
+                  <a href="tugas.html" class="btn btn-xs btn-outline">Detail</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Official Announcements Preview -->
+        <div class="card" style="padding: 28px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="font-size: 1.25rem; color: #fff; margin: 0;">📢 Pengumuman BAAK</h3>
+            <span class="badge badge-success">Terbaru</span>
+          </div>
+
+          <div class="announcements-preview-list" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 12px;">
+              <span style="font-size: 0.72rem; color: var(--cyan); font-weight: 700;">28 NOVEMBER 2026</span>
+              <h5 style="font-size: 0.95rem; color: #fff; margin: 4px 0;">Jadwal Ujian Akhir Semester (UAS) Ganjil</h5>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">UAS akan dilaksanakan mulai 12 Januari
+                2027 secara hybrid.</p>
+            </div>
+            <div>
+              <span style="font-size: 0.72rem; color: var(--cyan); font-weight: 700;">25 NOVEMBER 2026</span>
+              <h5 style="font-size: 0.95rem; color: #fff; margin: 4px 0;">Pendaftaran Beasiswa Unggulan Prestasi</h5>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Potongan biaya kuliah untuk IPK &gt;
+                3.75 kini telah dibuka.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Platform Learning Management System resmi Universitas Pelita Bangsa. Mengedepankan falsafah
+          <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis) untuk mencetak lulusan unggul di bidang
+          teknologi informasi.
+        </p>
+        <div class="footer-campus-address">
+          📍 Jl. Inspeksi Kalimalang No.9, Cibatu, Cikarang Pusat, Kabupaten Bekasi, Jawa Barat 17530
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda Portal</a></li>
+          <li><a href="courses.html">Mata Kuliah & Silabus</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi Kehadiran</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip & KHS Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Hub & Pomodoro</a></li>
+          <li><a href="login.html">Portal SSO Masuk</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+            <div class="creator-sub">Pemrograman Visual Desktop</div>
+          </div>
+        </div>
+        <div style="margin-top: 10px; font-size: 0.75rem; color: var(--text-muted);">
+          International Guest Profile: <br>
+          <strong style="color: #fff;">Choi Hyunsuk (Treasure)</strong> - NIM: 312410499
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">
+          &copy; 2026 <strong>Universitas Pelita Bangsa</strong>. Dikembangkan secara mandiri oleh <strong>Puput Novela
+            (312410470)</strong> untuk Tugas Mata Kuliah Pemrograman Visual Desktop Semester 5.
+        </p>
+        <div class="footer-bottom-badges">
+
+          <span class="badge badge-verified">✓ Falsafah MEGAH UPB</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="js/shared.js"></script>
+</body>
+
+</html>

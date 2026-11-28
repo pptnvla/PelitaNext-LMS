@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Tools & Kuis Harian | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Pusat Produktivitas & Asah Otak Mahasiswa • Universitas Pelita Bangsa</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link active">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="presensi.html" class="dropdown-item">📝 Status Kehadiran</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Study Tools & Kuis AI</span>
+      </div>
+      <h1 class="page-title">Study Hub & Smart Productivity Tools</h1>
+      <p class="page-subtitle">
+        Tingkatkan efektivitas belajar dengan Timer Fokus Pomodoro, asah penguasaan materi Pemrograman Visual Desktop melalui Kuis Harian interaktif, dan catat kode snippet penting Anda.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <div class="tools-layout-grid" style="margin-bottom: 36px;">
+      <!-- Left Column: Focus Pomodoro Timer -->
+      <div class="pomo-large-card">
+        <span class="badge badge-primary" style="margin-bottom: 12px;">TEKNIK POMODORO INTERAKTIF</span>
+        <h3 style="font-size: 1.3rem; color: #fff; margin: 0 0 6px 0;">Focus Study Timer</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+          Pertahankan konsentrasi penuh dalam rentang waktu terstruktur.
+        </p>
+
+        <!-- Mode Buttons -->
+        <div style="display: flex; justify-content: center; gap: 8px; margin-top: 18px;">
+          <button class="btn btn-xs btn-outline active" id="pomoModeFocus" onclick="setPomoMode('focus')">Fokus 25m</button>
+          <button class="btn btn-xs btn-outline" id="pomoModeShort" onclick="setPomoMode('short')">Istirahat 5m</button>
+          <button class="btn btn-xs btn-outline" id="pomoModeLong" onclick="setPomoMode('long')">Istirahat 15m</button>
+        </div>
+
+        <!-- Circular Time Display -->
+        <div class="pomo-circle-display" id="pomoCircle">
+          <span class="pomo-mode-label" id="pomoModeLabel">SESI FOKUS</span>
+          <span class="pomo-time-large" id="pomoLargeDisplay">25:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px;">
+          <button class="btn btn-primary" id="pomoStartBtn" onclick="togglePomodoro()">
+            ▶ Mulai Fokus
+          </button>
+          <button class="btn btn-outline" onclick="resetPomodoro()">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Quiz -->
+      <div class="card" style="padding: 32px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-glass); padding-bottom: 14px; margin-bottom: 20px;">
+          <div>
+            <span class="badge badge-accent" style="margin-bottom: 4px;">KUIS HARIAN AKADEMIK</span>
+            <h3 style="font-size: 1.2rem; color: #fff; margin: 0;">Pemrograman Visual Desktop</h3>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">SKOR XP:</span>
+            <strong style="color: var(--cyan); font-size: 1.2rem;" id="quizXpPoints">150 XP</strong>
+          </div>
+        </div>
+
+        <!-- Question Box -->
+        <div id="quizQuestionBox">
+          <div style="font-size: 0.8rem; color: var(--cyan); margin-bottom: 8px;" id="quizCounterText">Pertanyaan 1 dari 4</div>
+          <h4 style="font-size: 1.05rem; color: #fff; line-height: 1.5; margin-bottom: 20px;" id="quizQuestionText">
+            Loading pertanyaan...
+          </h4>
+
+          <!-- Options -->
+          <div id="quizOptionsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Explanation Banner -->
+          <div id="quizExplanationBox" style="display: none; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px; font-size: 0.85rem;">
+            <strong style="color: var(--cyan); display: block; margin-bottom: 4px;">💡 Penjelasan Kunci:</strong>
+            <span id="quizExplanationText" style="color: var(--text-muted);">...</span>
+          </div>
+
+          <button class="btn btn-sm btn-primary" id="quizNextBtn" style="display: none;" onclick="nextQuizQuestion()">
+            Pertanyaan Berikutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Scratchpad for Code Snippets -->
+    <div class="card" style="padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="font-size: 1.15rem; color: #fff; margin: 0 0 4px 0;">📝 Code Scratchpad & Catatan Praktikum</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Catat potongan kode C#, query SQL, atau ringkasan kuliah Anda secara langsung.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-xs btn-outline" onclick="copyScratchpad()">📋 Salin Teks</button>
+          <button class="btn btn-xs btn-primary" onclick="saveScratchpad()">💾 Simpan Catatan</button>
+        </div>
+      </div>
+
+      <textarea id="scratchpadArea" rows="8" style="width: 100%; padding: 16px; font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 0.9rem; background: #040812; border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #4ade80; outline: none; line-height: 1.6;" placeholder="// Tuliskan kode atau catatan praktikum disini...
+// Contoh C# Windows Forms:
+private void btnHitung_Click(object sender, EventArgs e) {
+    double uts = Convert.ToDouble(txtUts.Text);
+    double uas = Convert.ToDouble(txtUas.Text);
+    double nilaiAkhir = (uts * 0.4) + (uas * 0.6);
+    lblHasil.Text = 'Nilai Akhir: ' + nilaiAkhir.ToString();
+}"></textarea>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    // Pomodoro Timer Logic
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    let pomoCurrentMode = 'focus';
+
+    function setPomoMode(mode) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      document.getElementById('pomoStartBtn').innerHTML = '▶ Mulai Fokus';
+      pomoCurrentMode = mode;
+
+      document.querySelectorAll('#pomoModeFocus, #pomoModeShort, #pomoModeLong').forEach(b => b.classList.remove('active'));
+
+      if (mode === 'focus') {
+        pomoSeconds = 25 * 60;
+        document.getElementById('pomoModeFocus').classList.add('active');
+        document.getElementById('pomoModeLabel').textContent = 'SESI FOKUS';
+      } else if (mode === 'short') {
+        pomoSeconds = 5 * 60;
+        document.getElementById('pomoModeShort').classList.add('active');
+        document.getElementById('pomoModeLabel').textContent = 'ISTIRAHAT PENDEK';
+      } else if (mode === 'long') {
+        pomoSeconds = 15 * 60;
+        document.getElementById('pomoModeLong').classList.add('active');
+        document.getElementById('pomoModeLabel').textContent = 'ISTIRAHAT PANJANG';
+      }
+      renderPomoTime();
+    }
+
+    function renderPomoTime() {
+      const m = Math.floor(pomoSeconds / 60);
+      const s = pomoSeconds % 60;
+      document.getElementById('pomoLargeDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('pomoStartBtn');
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        btn.innerHTML = '▶ Lanjutkan';
+        showToast('Pomodoro Dijeda', 'Waktu istirahat sejenak.', 'info');
+      } else {
+        btn.innerHTML = '❚❚ Jeda';
+        showToast('Pomodoro Dimulai', 'Selamat fokus belajar! Tetap konsentrasi.', 'success');
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            renderPomoTime();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            btn.innerHTML = '▶ Mulai';
+            showToast('Waktu Habis!', 'Sesi selesai! Ambil jeda istirahat sejenak.', 'success');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      setPomoMode(pomoCurrentMode);
+      showToast('Pomodoro Direset', 'Timer dikembalikan ke waktu awal.', 'info');
+    }
+
+    // Quiz Logic
+    let currentQuizIdx = 0;
+    let xpPoints = 150;
+
+    function renderQuiz() {
+      const q = PELITA_STORE.quizQuestions[currentQuizIdx];
+      document.getElementById('quizCounterText').textContent = `Pertanyaan ${currentQuizIdx + 1} dari ${PELITA_STORE.quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = q.question;
+      document.getElementById('quizExplanationBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      const optContainer = document.getElementById('quizOptionsContainer');
+      optContainer.innerHTML = q.options.map((opt, idx) => `
+        <button class="btn btn-outline" style="text-align: left; padding: 12px 16px; font-size: 0.9rem;" onclick="checkQuizAnswer(${idx})">
+          ${String.fromCharCode(65 + idx)}. ${opt}
+        </button>
+      `).join('');
+    }
+
+    window.checkQuizAnswer = function(chosenIdx) {
+      const q = PELITA_STORE.quizQuestions[currentQuizIdx];
+      const buttons = document.querySelectorAll('#quizOptionsContainer button');
+      buttons.forEach(b => b.disabled = true);
+
+      if (chosenIdx === q.correctIndex) {
+        buttons[chosenIdx].style.background = 'rgba(34, 197, 94, 0.25)';
+        buttons[chosenIdx].style.borderColor = '#4ade80';
+        buttons[chosenIdx].style.color = '#fff';
+        xpPoints += 50;
+        document.getElementById('quizXpPoints').textContent = `${xpPoints} XP`;
+        showToast('Jawaban Benar!', 'Hebat! Anda mendapatkan +50 XP Akademik.', 'success');
+      } else {
+        buttons[chosenIdx].style.background = 'rgba(244, 63, 94, 0.25)';
+        buttons[chosenIdx].style.borderColor = '#fb7185';
+        buttons[q.correctIndex].style.background = 'rgba(34, 197, 94, 0.25)';
+        buttons[q.correctIndex].style.borderColor = '#4ade80';
+        showToast('Jawaban Kurang Tepat', 'Pelajari penjelasan di bawah untuk memahaminya.', 'warning');
+      }
+
+      document.getElementById('quizExplanationText').textContent = q.explanation;
+      document.getElementById('quizExplanationBox').style.display = 'block';
+      document.getElementById('quizNextBtn').style.display = 'inline-block';
+    };
+
+    window.nextQuizQuestion = function() {
+      currentQuizIdx = (currentQuizIdx + 1) % PELITA_STORE.quizQuestions.length;
+      renderQuiz();
+    };
+
+    // Scratchpad Functions
+    window.copyScratchpad = function() {
+      const area = document.getElementById('scratchpadArea');
+      area.select();
+      navigator.clipboard.writeText(area.value);
+      showToast('Tersalin!', 'Isi catatan berhasil disalin ke clipboard.', 'success');
+    };
+
+    window.saveScratchpad = function() {
+      const area = document.getElementById('scratchpadArea');
+      localStorage.setItem('pelita_scratchpad', area.value);
+      showToast('Tersimpan!', 'Catatan kode berhasil disimpan di browser lokal.', 'success');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPomoTime();
+      renderQuiz();
+      const savedPad = localStorage.getItem('pelita_scratchpad');
+      if (savedPad) {
+        document.getElementById('scratchpadArea').value = savedPad;
+      }
+    });
+  </script>
+</body>
+</html>

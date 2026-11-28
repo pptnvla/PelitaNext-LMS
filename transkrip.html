@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkrip & KHS Digital | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Pangkalan Data Akademik & KHS Resmi • Universitas Pelita Bangsa</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link">Tugas</a>
+        <a href="transkrip.html" class="nav-link active">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="presensi.html" class="dropdown-item">📝 Status Kehadiran</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner no-print">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Transkrip Nilai & KHS</span>
+      </div>
+      <h1 class="page-title">Kartu Hasil Studi (KHS) & Transkrip Akademik</h1>
+      <p class="page-subtitle">
+        Lembar resmi perolehan indeks prestasi mahasiswa Universitas Pelita Bangsa untuk semester ganjil tahun akademik 2026/2027 dengan tanda air resmi dan simulasi kalkulator IPK.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Top Action Bar -->
+    <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+      <div style="display: flex; gap: 8px;">
+        <span class="badge badge-success">✓ Terverifikasi BAAK Pelita Bangsa</span>
+        
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="window.print()">
+          🖨️ Cetak Dokumen KHS Resmi (PDF)
+        </button>
+      </div>
+    </div>
+
+    <!-- Official KHS Certificate Paper -->
+    <div class="transcript-paper">
+      <!-- Watermark Stamp -->
+      
+
+      <!-- Header Official -->
+      <div class="transcript-header-grid">
+        <div>
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" style="width: 75px; height: auto;">
+        </div>
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin: 0 0 4px 0; letter-spacing: 0.05em;">
+            UNIVERSITAS PELITA BANGSA
+          </h2>
+          <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--cyan); margin: 0 0 4px 0;">
+            FAKULTAS TEKNIK • PROGRAM STUDI TEKNIK INFORMATIKA (S1)
+          </h4>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+            Jl. Inspeksi Kalimalang No.9, Cikarang Pusat, Bekasi 17530 • Website: www.pelitabangsa.ac.id
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">NOMOR DOKUMEN:</span>
+          <strong style="font-family: 'Consolas', monospace; font-size: 0.88rem; color: #fff;">KHS/FT-TI/2026/0942</strong>
+        </div>
+      </div>
+
+      <!-- Student Info Grid -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+        <div>
+          <div style="margin-bottom: 6px; font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Nama Mahasiswa:</span>
+            <strong style="color: #fff;" class="student-name-val">Puput Novela</strong>
+          </div>
+          <div style="margin-bottom: 6px; font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Nomor Induk (NIM):</span>
+            <strong style="color: var(--cyan); font-family: 'Consolas', monospace;" class="student-nim-val">312410470</strong>
+          </div>
+          <div style="font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Kelas / Rombel:</span>
+            <span style="color: #fff;">TI.22.C.5</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom: 6px; font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Tahun Akademik:</span>
+            <span style="color: #fff;">2026/2027 (Semester Ganjil)</span>
+          </div>
+          <div style="margin-bottom: 6px; font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Status Akademik:</span>
+            <span style="color: #4ade80; font-weight: 700;">● Aktif (Penerima Beasiswa)</span>
+          </div>
+          <div style="font-size: 0.88rem;">
+            <span style="color: var(--text-muted); width: 140px; display: inline-block;">Dosen PA:</span>
+            <span style="color: #fff;">Dr. Ir. Hendra Wijaya, M.T.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Summary -->
+      <div class="transcript-stats-row">
+        <div class="stat-box-khs">
+          <div class="num student-ipk-val">3.92</div>
+          <div class="label">IP Semester (IPS)</div>
+        </div>
+        <div class="stat-box-khs">
+          <div class="num student-ipk-val">3.92</div>
+          <div class="label">IP Kumulatif (IPK)</div>
+        </div>
+        <div class="stat-box-khs">
+          <div class="num">22 SKS</div>
+          <div class="label">SKS Semester Ini</div>
+        </div>
+        <div class="stat-box-khs">
+          <div class="num student-sks-val">114 SKS</div>
+          <div class="label">Total SKS Tempuh</div>
+        </div>
+      </div>
+
+      <!-- Grades Table -->
+      <div style="overflow-x: auto; margin-bottom: 28px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: rgba(6, 182, 212, 0.1); border-bottom: 2px solid var(--cyan); color: #fff;">
+              <th style="padding: 12px; text-align: center; width: 50px;">No</th>
+              <th style="padding: 12px; text-align: left; width: 110px;">Kode MK</th>
+              <th style="padding: 12px; text-align: left;">Mata Kuliah</th>
+              <th style="padding: 12px; text-align: center; width: 70px;">SKS</th>
+              <th style="padding: 12px; text-align: center; width: 90px;">Nilai</th>
+              <th style="padding: 12px; text-align: center; width: 90px;">Bobot</th>
+              <th style="padding: 12px; text-align: center; width: 110px;">SKS x Bobot</th>
+            </tr>
+          </thead>
+          <tbody id="khsTableBody">
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">1</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">TI-501</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Pemrograman Visual Desktop</td>
+              <td style="padding: 12px; text-align: center;">3</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A</td>
+              <td style="padding: 12px; text-align: center;">4.00</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">12.00</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">2</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">TI-502</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Kecerdasan Buatan & Machine Learning</td>
+              <td style="padding: 12px; text-align: center;">3</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A</td>
+              <td style="padding: 12px; text-align: center;">4.00</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">12.00</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">3</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">TI-503</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Pemrograman Web Berbasis Komponen</td>
+              <td style="padding: 12px; text-align: center;">3</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A-</td>
+              <td style="padding: 12px; text-align: center;">3.75</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">11.25</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">4</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">TI-504</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Rekayasa Perangkat Lunak & Agile</td>
+              <td style="padding: 12px; text-align: center;">3</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A</td>
+              <td style="padding: 12px; text-align: center;">4.00</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">12.00</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">5</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">DK-505</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">UI/UX & Interaksi Manusia Komputer</td>
+              <td style="padding: 12px; text-align: center;">2</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A</td>
+              <td style="padding: 12px; text-align: center;">4.00</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">8.00</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+              <td style="padding: 12px; text-align: center;">6</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">MB-506</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Technopreneurship & Inovasi Bisnis</td>
+              <td style="padding: 12px; text-align: center;">2</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A-</td>
+              <td style="padding: 12px; text-align: center;">3.75</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">7.50</td>
+            </tr>
+            <tr style="border-bottom: 2px solid var(--border-glass);">
+              <td style="padding: 12px; text-align: center;">7</td>
+              <td style="padding: 12px; font-weight: 700; color: var(--cyan);">MK-507</td>
+              <td style="padding: 12px; color: #fff; font-weight: 600;">Metodologi Penelitian & Penulisan Ilmiah</td>
+              <td style="padding: 12px; text-align: center;">2</td>
+              <td style="padding: 12px; text-align: center; font-weight: 800; color: #4ade80;">A</td>
+              <td style="padding: 12px; text-align: center;">4.00</td>
+              <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--cyan);">8.00</td>
+            </tr>
+            <tr style="background: rgba(255, 255, 255, 0.03); font-weight: 800;">
+              <td colspan="3" style="padding: 14px; text-align: right; color: #fff;">TOTAL SEMESTER GANJIL:</td>
+              <td style="padding: 14px; text-align: center; color: var(--cyan);">22 SKS</td>
+              <td colspan="2" style="padding: 14px; text-align: right; color: #fff;">TOTAL MUTU:</td>
+              <td style="padding: 14px; text-align: center; color: #4ade80;">70.75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Predicate Banner -->
+      <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;">
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">PREDIKAT KELULUSAN SEMENTARA:</span>
+          <h4 style="color: #4ade80; margin: 2px 0 0 0; font-size: 1.1rem;">DENGAN PUJIAN (CUMLAUDE)</h4>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Maks SKS Semester Berikutnya:</span>
+          <strong style="color: #fff; font-size: 1.1rem; display: block;">24 SKS</strong>
+        </div>
+      </div>
+
+      <!-- Signatures Grid -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 24px;">
+        <div>
+          <span>Mengetahui,</span><br>
+          <span>Ketua Program Studi TI</span>
+          <div style="height: 60px;"></div>
+          <strong style="color: #fff; text-decoration: underline;">Dr. Rina Wulandari, M.Cs.</strong><br>
+          <span>NIDN: 0418058201</span>
+        </div>
+        <div>
+          <span>Dosen Pembimbing Akademik,</span><br>
+          <span>Fakultas Teknik UPB</span>
+          <div style="height: 60px;"></div>
+          <strong style="color: #fff; text-decoration: underline;">Dr. Ir. Hendra Wijaya, M.T.</strong><br>
+          <span>NIDN: 0422097903</span>
+        </div>
+        <div>
+          <span>Cikarang, 28 November 2026</span><br>
+          <span>Mahasiswa Bersangkutan</span>
+          <div style="height: 60px;"></div>
+          <strong style="color: #fff; text-decoration: underline;" class="student-name-val">Puput Novela</strong><br>
+          <span>NIM: <span class="student-nim-val">312410470</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GPA Target Simulator -->
+    <div class="card no-print" style="padding: 28px;">
+      <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">🧮 Simulator Prediksi IPK Kelulusan</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+        Gunakan slider di bawah untuk mensimulasikan perolehan IPK Anda di semester 6 & 7 mendatang.
+      </p>
+
+      <div class="dashboard-columns-grid" style="align-items: center;">
+        <div>
+          <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
+            Target Nilai Rata-Rata Semester 6 & 7: <strong id="targetGradeLabel" style="color: var(--cyan);">3.95</strong>
+          </label>
+          <input type="range" id="gpaSlider" min="3.00" max="4.00" step="0.01" value="3.95" style="width: 100%;" oninput="updateGpaSimulation(this.value)">
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+            <span>3.00 (Memuaskan)</span>
+            <span>3.50 (Sangat Memuaskan)</span>
+            <span>4.00 (Sempurna)</span>
+          </div>
+        </div>
+
+        <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: var(--radius-md); padding: 18px; text-align: center;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Proyeksi IPK Akhir:</span>
+          <div style="font-size: 2.2rem; font-weight: 900; color: var(--cyan);" id="projectedGpa">3.93</div>
+          <span class="badge badge-success" style="font-size: 0.75rem;">Cumlaude Target</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    function updateGpaSimulation(val) {
+      document.getElementById('targetGradeLabel').textContent = parseFloat(val).toFixed(2);
+      // Current 114 SKS at 3.92 + next 30 SKS at val
+      const currentPoints = 114 * 3.92;
+      const nextPoints = 30 * parseFloat(val);
+      const totalPoints = currentPoints + nextPoints;
+      const projected = (totalPoints / (114 + 30)).toFixed(2);
+      document.getElementById('projectedGpa').textContent = projected;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumpulan Tugas & Proyek | PelitaNext LMS UPB</title>
+  <link rel="icon" type="image/png" href="assets/logo-pelita-bangsa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="pulse-indicator"></span>
+        <span class="top-bar-text">Portal Tugas & Proyek Akademik Semester 5 • Universitas Pelita Bangsa</span>
+        
+      </div>
+      <div class="top-bar-right">
+        <div class="student-switch-pills-top">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mahasiswa:</span>
+          <button class="mini-switch-btn active" data-switch-student="puput">Puput Novela</button>
+          <button class="mini-switch-btn" data-switch-student="hyunsuk">Choi Hyunsuk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <div class="logo-wrapper">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Pelita<span class="brand-highlight">Next</span></span>
+          <span class="brand-sub">UNIVERSITAS PELITA BANGSA</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="courses.html" class="nav-link">Mata Kuliah</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="presensi.html" class="nav-link">Presensi</a>
+        <a href="tugas.html" class="nav-link active">Tugas</a>
+        <a href="transkrip.html" class="nav-link">Transkrip KHS</a>
+        <a href="ktm.html" class="nav-link">KTM Digital</a>
+        <a href="tools.html" class="nav-link">Study Tools</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Tema">
+          <span class="theme-toggle-icon">🌙</span>
+        </button>
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" id="userProfileDropdownBtn">
+            <img src="assets/puput-novela.jpeg" alt="Foto" class="user-nav-avatar student-avatar-img">
+            <span class="user-nav-name student-name-val">Puput Novela</span>
+            <span class="dropdown-chevron">▼</span>
+          </button>
+          <div class="user-dropdown-menu" id="userDropdownMenu">
+            <a href="ktm.html" class="dropdown-item">🎴 Kartu Mahasiswa (KTM)</a>
+            <a href="transkrip.html" class="dropdown-item">📊 Transkrip & KHS Nilai</a>
+            <a href="presensi.html" class="dropdown-item">📝 Status Kehadiran</a>
+            <a href="tugas.html" class="dropdown-item">📤 Tugas Saya</a>
+            <div class="dropdown-divider"></div>
+            <a href="login.html" class="dropdown-item text-danger">🚪 Keluar / Ganti Akun</a>
+          </div>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="page-header-banner">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="index.html">Beranda</a>
+        <span>/</span>
+        <span>Pengumpulan Tugas</span>
+      </div>
+      <h1 class="page-title">Portal Pengumpulan Tugas & Proyek</h1>
+      <p class="page-subtitle">
+        Kelola berkas pengumpulan tugas praktikum pemrograman desktop, tugas riset, dan proyek akhir kelompok dengan dropzone berkas interaktif dan konfirmasi tanda terima digital.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container" style="margin-bottom: 60px;">
+    <!-- Filter Pills -->
+    <div class="task-filter-pills">
+      <button class="filter-btn active" data-task-filter="all">Semua Tugas (4)</button>
+      <button class="filter-btn" data-task-filter="pending">Menunggu Pengumpulan (2)</button>
+      <button class="filter-btn" data-task-filter="submitted">Sudah Dikumpulkan (1)</button>
+      <button class="filter-btn" data-task-filter="graded">Selesai Dinilai (1)</button>
+    </div>
+
+    <!-- Layout Grid: Tasks List & Dropzone Container -->
+    <div class="dashboard-columns-grid">
+      <!-- Left: Task Cards List -->
+      <div id="tasksListContainer">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Right: Interactive Dropzone Upload Box -->
+      <div>
+        <div class="card" style="padding: 28px; position: sticky; top: 100px;">
+          <div style="border-bottom: 1px solid var(--border-glass); padding-bottom: 14px; margin-bottom: 18px;">
+            <span class="badge badge-primary" style="margin-bottom: 6px;">DROPZONE PENGUMPULAN</span>
+            <h3 style="font-size: 1.15rem; color: #fff; margin: 0 0 4px 0;" id="activeUploadTaskTitle">
+              TI-501: Pemrograman Visual Desktop
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+              Format Diterima: ZIP, RAR, PDF, CS, DOCX (Maks 50 MB)
+            </p>
+          </div>
+
+          <!-- Drag and Drop Area -->
+          <div class="dropzone-upload-area" id="dropzoneBox" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelected(event)">
+            <span style="font-size: 2.8rem; display: block; margin-bottom: 10px;">📁</span>
+            <strong style="color: #fff; font-size: 0.95rem; display: block; margin-bottom: 4px;">Tarik & Lepas Berkas Anda Disini</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">atau klik untuk memilih berkas dari komputer</span>
+          </div>
+
+          <!-- Selected File Info -->
+          <div id="selectedFileInfo" style="display: none; margin-top: 16px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: var(--radius-md); padding: 12px 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="overflow: hidden;">
+                <strong style="color: #fff; font-size: 0.88rem; display: block; white-space: nowrap; text-overflow: ellipsis;" id="selectedFileName">tugas.zip</strong>
+                <span style="font-size: 0.75rem; color: var(--text-muted);" id="selectedFileSize">0 KB</span>
+              </div>
+              <button class="btn btn-xs btn-outline" onclick="cancelFileSelection()">Batal</button>
+            </div>
+            <!-- Upload progress simulation -->
+            <div style="height: 6px; background: rgba(0, 0, 0, 0.3); border-radius: 9999px; margin-top: 10px; overflow: hidden;">
+              <div id="uploadProgressFill" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.4s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Notes to Lecturer -->
+          <div style="margin-top: 18px;">
+            <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">Catatan Tambahan untuk Dosen Pengampu:</label>
+            <textarea id="taskNotesInput" rows="3" placeholder="Tuliskan catatan, tautan repository GitHub, atau instruksi cara menjalankan program..." style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #fff; font-size: 0.88rem; outline: none;"></textarea>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 18px; padding: 12px;" onclick="submitAssignment()">
+            🚀 Unggah & Kumpulkan Tugas
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Bukti Tanda Terima Digital -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeReceiptModal">&times;</button>
+      <div class="modal-header" style="text-align: center;">
+        <span style="font-size: 3rem; display: block; margin-bottom: 8px;">🧾</span>
+        <h3 class="modal-title">Tanda Terima Pengumpulan Tugas</h3>
+        <p class="modal-subtitle">Sistem Verifikasi Digital PelitaNext UPB</p>
+      </div>
+      <div class="modal-body" style="font-size: 0.88rem; color: var(--text-muted);">
+        <div style="background: rgba(0, 0, 0, 0.3); border: 1px dashed var(--border-glass); border-radius: var(--radius-md); padding: 16px; margin-bottom: 18px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>No. Resi Pengumpulan:</span>
+            <strong style="color: var(--cyan); font-family: 'Consolas', monospace;" id="receiptId">UPB-TASK-2026-9812</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Nama Mahasiswa:</span>
+            <strong style="color: #fff;" class="student-name-val">Puput Novela</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>NIM:</span>
+            <strong style="color: #fff;" class="student-nim-val">312410470</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Mata Kuliah:</span>
+            <strong style="color: #fff;" id="receiptSubject">TI-501 Pemrograman Visual Desktop</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Berkas Terunggah:</span>
+            <strong style="color: #4ade80;" id="receiptFileName">tugas-desktop-puput.zip</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>Waktu Pengumpulan:</span>
+            <strong style="color: #fff;" id="receiptTime">28 Nov 2026, 13:25 WIB</strong>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; margin: 0;">
+          Tanda terima ini sah dan dicatat secara otomatis pada pangkalan data BAAK Universitas Pelita Bangsa.
+        </p>
+      </div>
+      <div class="modal-footer" style="text-align: center; margin-top: 16px;">
+        <button class="btn btn-sm btn-primary" onclick="document.getElementById('receiptModal').classList.remove('active')">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="assets/logo-pelita-bangsa.png" alt="Logo UPB" class="footer-upb-logo">
+          <div class="footer-titles">
+            <span class="footer-brand-name">Pelita<span class="text-cyan">Next</span> LMS</span>
+            <span class="footer-univ-name">UNIVERSITAS PELITA BANGSA</span>
+          </div>
+        </div>
+        <p class="footer-desc">Falsafah Budaya: <strong>MEGAH</strong> (Mandiri, Edukatif, Gigih, Adaptif, Harmonis).</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Navigasi Halaman</h4>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="courses.html">Mata Kuliah</a></li>
+          <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+          <li><a href="presensi.html">Presensi</a></li>
+          <li><a href="tugas.html">Pengumpulan Tugas</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Layanan Akademik</h4>
+        <ul class="footer-links-list">
+          <li><a href="transkrip.html">Transkrip Nilai</a></li>
+          <li><a href="ktm.html">KTM Digital 3D</a></li>
+          <li><a href="tools.html">Study Tools</a></li>
+          <li><a href="login.html">Masuk Akun</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Original Creator</h4>
+        <div class="footer-creator-card">
+          <img src="assets/puput-novela.jpeg" alt="Puput Novela" class="creator-thumb">
+          <div>
+            <div class="creator-name">Puput Novela</div>
+            <div class="creator-meta">NIM: 312410470 • TI S1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright-text">&copy; 2026 Universitas Pelita Bangsa. Created by Puput Novela.</p>
+        <div class="footer-bottom-badges">
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tasksList = document.getElementById('tasksListContainer');
+      const filterBtns = document.querySelectorAll('[data-task-filter]');
+      let currentFilter = 'all';
+      let selectedFile = null;
+
+      function renderTasks(filter) {
+        if (!tasksList) return;
+        const filtered = PELITA_STORE.tasks.filter(t => filter === 'all' || t.status === filter);
+
+        tasksList.innerHTML = filtered.map(t => `
+          <div class="task-card-enhanced" id="taskCard-${t.id}">
+            <div class="task-header">
+              <div>
+                <span class="badge ${t.status === 'pending' ? 'badge-primary' : t.status === 'submitted' ? 'badge-accent' : 'badge-success'}" style="margin-bottom: 6px;">
+                  ${t.code} • ${t.weight}
+                </span>
+                <h3 class="task-title">${t.title}</h3>
+                <span style="font-size: 0.82rem; color: var(--text-muted);">Dosen Pengampu: ${t.lecturer}</span>
+              </div>
+              <div>
+                <span class="task-countdown-badge" style="${t.status !== 'pending' ? 'background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.3); color: #4ade80;' : ''}">
+                  ${t.status === 'pending' ? '⏳ Batas: ' + t.deadlineLabel : '✓ ' + t.statusLabel}
+                </span>
+              </div>
+            </div>
+
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">${t.description}</p>
+
+            ${t.status === 'pending' ? `
+              <div style="background: rgba(255, 255, 255, 0.02); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-glass); margin-bottom: 14px;">
+                <strong style="font-size: 0.82rem; color: #fff; display: block; margin-bottom: 6px;">Ketentuan Berkas:</strong>
+                <ul style="margin: 0; padding-left: 18px; font-size: 0.8rem; color: var(--text-muted);">
+                  ${t.requirements ? t.requirements.map(r => `<li>${r}</li>`).join('') : '<li>Format file ZIP atau PDF</li>'}
+                </ul>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-sm btn-primary" onclick="selectTaskForUpload('${t.id}', '${t.code}', '${t.title}')">
+                  Pilih untuk Diunggah
+                </button>
+              </div>
+            ` : `
+              <div style="background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.2); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                  <span style="color: var(--text-muted);">Berkas Terkirim:</span>
+                  <strong style="color: #4ade80;">${t.submittedFile}</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                  <span style="color: var(--text-muted);">Waktu Pengiriman:</span>
+                  <span style="color: #fff;">${t.submittedDate}</span>
+                </div>
+                ${t.points ? `
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                    <span style="color: var(--text-muted);">Nilai yang Diperoleh:</span>
+                    <strong style="color: var(--cyan);">${t.points}</strong>
+                  </div>
+                ` : ''}
+                ${t.feedback ? `
+                  <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 8px;">
+                    💬 <em>Feedback Dosen: "${t.feedback}"</em>
+                  </div>
+                ` : ''}
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="showReceiptModal('${t.code}', '${t.title}', '${t.submittedFile}')">
+                Lihat Tanda Terima Resi
+              </button>
+            `}
+          </div>
+        `).join('');
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-task-filter');
+          renderTasks(currentFilter);
+        });
+      });
+
+      window.selectTaskForUpload = function(id, code, title) {
+        document.getElementById('activeUploadTaskTitle').textContent = `${code}: ${title}`;
+        document.getElementById('dropzoneBox').scrollIntoView({ behavior: 'smooth' });
+        showToast('Tugas Dipilih', `Dropzone sekarang siap menerima berkas untuk ${code}`, 'info');
+      };
+
+      // File Drag & Drop
+      const dropzone = document.getElementById('dropzoneBox');
+      ['dragenter', 'dragover'].forEach(name => {
+        dropzone.addEventListener(name, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(name => {
+        dropzone.addEventListener(name, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files.length) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      window.handleFileSelected = function(e) {
+        if (e.target.files.length) {
+          handleFile(e.target.files[0]);
+        }
+      };
+
+      function handleFile(file) {
+        selectedFile = file;
+        const info = document.getElementById('selectedFileInfo');
+        const name = document.getElementById('selectedFileName');
+        const size = document.getElementById('selectedFileSize');
+        const fill = document.getElementById('uploadProgressFill');
+
+        name.textContent = file.name;
+        size.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+        info.style.display = 'block';
+
+        // Simulate progress animation
+        fill.style.width = '0%';
+        setTimeout(() => fill.style.width = '45%', 200);
+        setTimeout(() => fill.style.width = '80%', 500);
+        setTimeout(() => fill.style.width = '100%', 800);
+      }
+
+      window.cancelFileSelection = function() {
+        selectedFile = null;
+        document.getElementById('selectedFileInfo').style.display = 'none';
+        document.getElementById('fileInput').value = '';
+      };
+
+      window.submitAssignment = function() {
+        if (!selectedFile) {
+          showToast('Peringatan', 'Silakan pilih atau tarik berkas tugas terlebih dahulu!', 'warning');
+          return;
+        }
+
+        const taskTitle = document.getElementById('activeUploadTaskTitle').textContent;
+        const student = PelitaState.getActiveStudent();
+        const randId = 'UPB-TASK-' + Math.floor(1000 + Math.random() * 9000);
+
+        showToast('Berhasil Dikirim!', `Tugas ${selectedFile.name} berhasil diunggah untuk ${student.name}.`, 'success');
+        showReceiptModal(taskTitle, taskTitle, selectedFile.name, randId);
+        cancelFileSelection();
+      };
+
+      window.showReceiptModal = function(code, title, fileName, customId) {
+        const modal = document.getElementById('receiptModal');
+        const recId = document.getElementById('receiptId');
+        const recSub = document.getElementById('receiptSubject');
+        const recFile = document.getElementById('receiptFileName');
+        const recTime = document.getElementById('receiptTime');
+
+        if (recId) recId.textContent = customId || ('UPB-TASK-2026-' + Math.floor(1000 + Math.random() * 9000));
+        if (recSub) recSub.textContent = title;
+        if (recFile) recFile.textContent = fileName;
+        if (recTime) {
+          const now = new Date();
+          recTime.textContent = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + `, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
+        }
+
+        if (modal) modal.classList.add('active');
+      };
+
+      const closeRec = document.getElementById('closeReceiptModal');
+      if (closeRec) {
+        closeRec.addEventListener('click', () => {
+          document.getElementById('receiptModal').classList.remove('active');
+        });
+      }
+
+      renderTasks('all');
+    });
+  </script>
+</body>
+</html>
